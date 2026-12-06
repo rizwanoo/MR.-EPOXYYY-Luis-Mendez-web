@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-champagne: #D3B77C;
+    --color-crimson: #C81922;
+    --color-obsidian: #14181F;
+    --color-silver: #B7C1CA;
+    --color-slate: #303A46;
+    --color-titanium: #7B8996;
+    --color-copper: #B87950;
+    --color-electric: #2862A4;
+    --color-ivory: #FAF8F2;
+    --color-ice: #EDF2F5;
+    --color-soft-champagne: #F3EBDD;
+    --color-white: #FFFFFF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #FAF8F2;
+    color: #14181F;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF8F2;
+    color: #14181F;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+/* Hard architectural borderless CTA: transparent bg, zero border, bold weight, thick sweeping underline */
+.borderless-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.55rem 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.borderless-cta::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background-color: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0.46);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+}
+
+.borderless-cta:hover::after,
+.borderless-cta:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.borderless-cta:focus-visible {
+  outline: 2px solid #C81922;
+  outline-offset: 5px;
+}
+
+/* Subtle architectural ambient shimmer on light surfaces (GPU compositor only) */
+@keyframes slowDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.5%, -1%, 0) scale(1.03);
+  }
+}
+
+.ambient-metallic-drift {
+  animation: slowDrift 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ambient-metallic-drift {
+    animation: none;
+  }
+  .borderless-cta::after {
+    transition: none;
+  }
+}
+
+/* Editorial form inputs: bottom hairline rule, zero boxy borders */
+.editorial-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(20, 24, 31, 0.24);
+  border-radius: 0;
+  padding: 0.75rem 0;
+  font-size: 0.9375rem;
+  color: #14181F;
+  transition: border-color 180ms ease;
+}
+
+.editorial-input::placeholder {
+  color: #7B8996;
+}
+
+.editorial-input:focus {
+  outline: none;
+  border-bottom-color: #C81922;
+}
